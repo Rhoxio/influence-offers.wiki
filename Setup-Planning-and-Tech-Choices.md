@@ -22,6 +22,8 @@ Install Rspec ✅
 
 Set Up Postgres and Create Databases ✅ 
 
-Generate Devise User
+Generate Devise User/Schema
 
-Set Up ActiveAdmin (Generate the things)
+Generate Devise Views
+
+Set Up ActiveAdmin (Generate the styles, run setup, check that the User model registers)
