@@ -13,8 +13,11 @@
 
 ## Dependencies and Initial Setup:
 Install Rails 7.1.2 ✅. 
+
 Install Shakapacker and React Deps ✅. 
+
 Install ActiveAdmin, Devise, Pry, and awesome_print ✅.  
+
 Install Rspec ✅. 
 
 Generate Devise User
