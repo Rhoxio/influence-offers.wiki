@@ -9,6 +9,7 @@
  - Simplifies the data transmission layer and helps me keep scope in check.
  - Allows for me to use CSRF instead of having to deal with oAuth2 sessions/tokens with password_grant or something similar. Just easier overall and will save me time and effort instead of having to tinker with the Doorkeeper gem.
  - Makes implementing oAuth logins for Google and Apple much more straightforward. 
+ - Requires a different approach for unit testing API routes, but unit testing should be very similar if not exactly the same
 
 
 ## Dependencies and Initial Setup:
