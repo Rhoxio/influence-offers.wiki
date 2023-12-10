@@ -39,7 +39,7 @@ If the two main criteria for baseline functionality are `age` and `gender` data,
 
 Acceptable criteria for a suggestion would go as follows:
  - +-~3 as it pertains to Age. 
- - Matching gender, if non-binary incorporate both. 
+ - Matching gender, if non-binary or declined to answer incorporate both. 
  - Relevancy by `total_rewards_claimed` & same `tags` as previously claimed rewards.
    - If no previously claimed rewards, default.
    - If claimed rewards, include aggregated relevant tags as first-class results.
