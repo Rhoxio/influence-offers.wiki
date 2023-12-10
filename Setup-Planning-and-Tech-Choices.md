@@ -12,12 +12,14 @@
  - Requires a different approach for unit testing API routes, but integration testing should be very similar if not exactly the same
  - AJAX requests don't have edge-casing as far as I can tell - context should stay in scope as long as I correctly abstract the React components
 
-Potential Issues:
+### Potential Issues:
  - Keeping templates consistent for multi-item containers (like search results and/or tiled child elements) could introduce anti-DRY patterns if I'm not careful about rendering React components on page-load. I need to ensure that the displays for elements are kept in the same hierarchies, or I'll have duplications and maintenance headaches/poor architecture. 
  - API actions should theoretically live in their own controllers. This means that I might need to add load paths and ensure that the routes.rb file actually points to the correct controller. Will probably require a different set of non-default access control in the API controller (can't remember exactly how to set this up for GET routes... may be a moot point for those anyway, POST is simple and default)
  - Need to set up a helper to pull the CSRF from the layout in React. Don't do this in every component - pass it as props in the right spot and don't have the DOM query for it every time a request is made (best to do, and I don't think putting it in state is the right spot for it either due to it not needing/having the ability to be persisted between pages).
 
-Database Schema & Terminology Wrangling
+***
+
+## Database Schema & Terminology Wrangling
 
 I had the initial idea that the app itself should/could lend itself to having multiple "Players" available, as some people have multiple accounts to claim referral rewards if they are more hardcore about metagaming the rewards systems. There may be a way to have them enter multiple emails and grab oAuth tokens for the connected account on something like the Google Play Store and link up their accounts together in the platform for easier tracking and delegation. It doesn't feel like the default mode of use however, and would complicate the UI and database tables significantly. I also don't know about the ToS for individual games or the Stores/rewards systems, so it's best to shelf this unless I find real use-cases for it down the line.
 
@@ -32,9 +34,32 @@ As for having a standardized User model be labeled as Player in the system is ma
    - It would hold data not pertaining to Auth or personal information.
  - Actually I think the data I was thinking would go into a Profile is fine on the Player model. The scope has to be limited, and we arent including things like profile photos or a plethora of other information necessarily. This seems like it would be reasonable to abstract later if the app turned into a sharable referral link platform or required more of a social media type of implementation. That solves the abstraction issue between User and Player as well. 
 
-
-
+### Search and Suggestion Concerns
 If the two main criteria for baseline functionality are `age` and `gender` data, setting up acceptable filters using a scoped query with args is probably the way to go. 
+
+Acceptable criteria for a suggestion would go as follows:
+ - +-~3 as it pertains to Age. 
+ - Matching gender, if non-binary incorporate both. 
+ - Relevancy by `total_rewards_claimed` & same `tags` as previously claimed rewards.
+   - If no previously claimed rewards, default.
+   - If claimed rewards, include aggregated relevant tags as first-class results.
+   - If more rewards for specific game, suggest as first-class results.
+   - Hierarchically, Game > Age > Gender > Tags (?), this is subjective and would require actionable metrics but seems to make sense to me overall. 
+
+Offers will need their own `target_age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole. It doesn't belong on `Game` as certain offers, like 'free play time', may appeal more to one group than something like 'free premium currency'. This may also play into the Tagging system as well, as people claiming 'play time' offers more often than 'currency' tags would be quite relevant.
+
+#### Offers
+`Offers` will be the baseline table. 
+```ruby
+has_many: :tags
+has_one: :game 
+
+title
+target_age
+description
+total_claimed
+```
+***
 
 ## Dependencies and Initial Setup:
 Install Rails 7.1.2 ✅
