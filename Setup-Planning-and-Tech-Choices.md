@@ -12,6 +12,10 @@
  - Requires a different approach for unit testing API routes, but integration testing should be very similar if not exactly the same
  - AJAX requests don't have edge-casing as far as I can tell - context should stay in scope as long as I correctly abstract the React components
 
+Potential Issues:
+ - Keeping templates consistent for multi-item containers (like search results and/or tiled child elements) could introduce anti-DRY patterns if I'm not careful about rendering React components on page-load. I need to ensure that the displays for elements are kept in the same hierarchies, or I'll have duplications and maintenance headaches/poor architecture. 
+ - API actions should theoretically live in their own controllers. This means that I might need to add load paths and ensure that the routes.rb file actually points to the correct controller. Will probably require a different set of non-default access control in the API controller (can't remember exactly how to set this up for GET routes... may be a moot point for those anyway, POST is simple and default)
+ - Need to set up a helper to pull the CSRF from the layout in React. Don't do this in every component - pass it as props in the right spot and don't have the DOM query for it every time a request is made (best to do, and I don't think putting it in state is the right spot for it either due to it not needing/having the ability to be persisted between pages).
 
 ## Dependencies and Initial Setup:
 Install Rails 7.1.2 ✅
