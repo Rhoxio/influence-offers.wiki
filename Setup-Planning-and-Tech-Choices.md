@@ -83,6 +83,7 @@ has_many: :tags [TAG]
 
 title STRING
 target_age INT
+age_flexibility INT -> toward UPPER and LOWER bound, combinatory in query
 description TEXT
 total_claimed INT
 ```
