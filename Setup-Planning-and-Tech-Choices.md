@@ -26,18 +26,34 @@ Ultimately, I aim to both follow the directions and add my own twist to it throu
 
 ***
 
-## Database Schema & Terminology Wrangling
+## Scope Wrangling
 
+#### Directions Consideration
+I think I'll just follow the directions more explicitly and keep the Player model as the baseline. Abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending might be seen as "overengineering" in a sense. I definitely don't want to do that, and while I think the plan I had going makes sense for an app that would live in the wild or require more delineation later. 
 
-
-#### Update After Directions Consideration
-I think I'll just follow the directions more explicitly and keep the Player model as the baseline. The abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending might be seen as "overengineering" in a sense. I definitely don't want to do that, and while I think the plan I had going makes sense for an app that would live in the wild or require more delineation later. 
-
-I'll leave the above notes in, but I do think the simpler Player model as the auth source is more what they are asking for and they may have reasons that weren't explicitly stated. This means that I can focus more on UI/UX if anything.
-
-I am also eliminating the Game model. I remember talking with Daniel about how the rewards can go both ways - meaning you can claim something in a game or you can claim something for an action like playing a game for a certain amount of time. It introduces too much complexity and explodes the scope of the app's ability to be assessed and completed in a reasonable timeframe.
+I'll leave the above notes in (see below under Larger Concerns), but I do think the simpler Player model as the auth source is more what they are asking for and they may have reasons that weren't explicitly stated.
 
 I think the suggestion engine based on claimed rewards and their tags is scope enough to show that I can create something that uses data as an aggregate reference. 
+
+### User Stories
+
+As a player I need to be able to sign in / register with my unique user name and password.  
+
+Once authorized, Players are taken to the Offers page with a list of Offers descriptions that are targeted for them (based on their age and gender). 
+
+As a Player I can chose to claim an offer.  
+
+As a Player I should be able to view the list of the Offers I already claimed, or chose a new one. 
+
+#### Additional Stories
+
+As a Player, I should be able to search for offers based on a keyword and tags
+
+As a Player, I should receive suggestions based on previous Offers I have accepted
+
+As an Admin, I should be able to create new Offers
+
+As an Admin, I should be able to Tag Offers
 
 ***
 
