@@ -1,3 +1,10 @@
+## Approach
+KISS. Build the functionality asked for in the requirements doc and add reasonable feature sets to support what is there. Only being able to view a single offer at a time is just too simple and doesn't lend itself to the spirit of what the application appears to be trying to do. 
+
+I will create a system that allows for flexibility in results and reacts to previous interactions using aggregated data. I think this plus the support systems with spec, ActiveAdmin, and the addition of search functionality will be more than enough to show domain knowledge and expertise.
+
+I aim to both follow the directions and add my own twist to it through reasonably scoped additions to the user stories provided. 
+
 ## Tech Choices
 ### Strict React Rendering vs ERB Templates w/ AJAX & Mixed React
 
@@ -21,19 +28,7 @@
 
 ## Database Schema & Terminology Wrangling
 
-I had the initial idea that the app itself should/could lend itself to having multiple "Players" available, as some people have multiple accounts to claim referral rewards if they are more hardcore about metagaming the rewards systems. There may be a way to have them enter multiple emails and grab oAuth tokens for the connected account on something like the Google Play Store and link up their accounts together in the platform for easier tracking and delegation. It doesn't feel like the default mode of use however, and would complicate the UI and database tables significantly. I also don't know about the ToS for individual games or the Stores/rewards systems, so it's best to shelf this unless I find real use-cases for it down the line.
 
-As for having a standardized User model be labeled as Player in the system is making my developer senses tingle... so why? 
-
- - Maybe it's because I'm seeing the User model as the true baseline. Could do a one-to-one dependent relationship and keep auth/recovery/creds etc in the User table while Player-specific data linkages go to the Player table.
- - I don't like having baseline auth on a model other than User, as it feels like a lazy abstraction past that. While I recognize that the scope of the app is small, I don't want to leave out considerations that would make it more future-proof without widespread schema changes and data migrations into other tables. Those are always tricky and come with edge-casing and integration issues - not to mention the inflexibility of the abstraction when unit and integration testing. 
- - What if we want to have multiple Players on a single account? You'd essentially have to rebase the auth and change all of that DSL in the app. 
-   - Can better future-proof this by having a service object that handles the interfacing instead of using chained dot notation directly on relationships. Array vs single object may still be an issue, but it'll reduce coupling and make the tests flare up more prominently when changes are made if I do it this way. Might be out of scope, but is a consideration. 
- - What if the User has to make a new Google account for some reason? The Player would hold the data associated with the Google account - but Auth would still need to be the same. 
- - ~~Makes me think that User -> Player -> Profile is actually the basic hierarchy of tables.~~ Player and Profile are separate and Player is about actions and data relevant to interacting with the site. Profile would be established so they could set up their information and would provide clearer separation of concerns when it comes to associating data and querying, as Offers ~~will be found based on Profile data more than anything~~. 
- - So what does the Player model actually need to do then? How is it different from a User?
-   - It would hold data not pertaining to Auth or personal information.
- - **Actually I think the data I was thinking would go into a Profile is fine on the Player model.** The scope has to be limited, and we arent including things like profile photos or a plethora of other information necessarily. This seems like it would be reasonable to abstract later if the app turned into a sharable referral link platform or required more of a social media type of implementation. That solves the abstraction issue between User and Player as well. 
 
 #### Update After Directions Consideration
 I think I'll just follow the directions more explicitly and keep the Player model as the baseline. The abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending might be seen as "overengineering" in a sense. I definitely don't want to do that, and while I think the plan I had going makes sense for an app that would live in the wild or require more delineation later. 
@@ -120,3 +115,21 @@ Generate Devise Player/Schema
 Generate Devise Views
 
 Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers)
+
+## Larger Concerns (Out of Scope)
+
+#### If I was building this from scratch and had more domain knowledge/time...
+
+I had the initial idea that the app itself should/could lend itself to having multiple "Players" available, as some people have multiple accounts to claim referral rewards if they are more hardcore about metagaming the rewards systems. There may be a way to have them enter multiple emails and grab oAuth tokens for the connected account on something like the Google Play Store and link up their accounts together in the platform for easier tracking and delegation. It doesn't feel like the default mode of use however, and would complicate the UI and database tables significantly. I also don't know about the ToS for individual games or the Stores/rewards systems, so it's best to shelf this unless I find real use-cases for it down the line.
+
+As for having a standardized User model be labeled as Player in the system is making my developer senses tingle... so why? 
+
+ - Maybe it's because I'm seeing the User model as the true baseline. Could do a one-to-one dependent relationship and keep auth/recovery/creds etc in the User table while Player-specific data linkages go to the Player table.
+ - I don't like having baseline auth on a model other than User, as it feels like a lazy abstraction past that. While I recognize that the scope of the app is small, I don't want to leave out considerations that would make it more future-proof without widespread schema changes and data migrations into other tables. Those are always tricky and come with edge-casing and integration issues - not to mention the inflexibility of the abstraction when unit and integration testing. 
+ - What if we want to have multiple Players on a single account? You'd essentially have to rebase the auth and change all of that DSL in the app. 
+   - Can better future-proof this by having a service object that handles the interfacing instead of using chained dot notation directly on relationships. Array vs single object may still be an issue, but it'll reduce coupling and make the tests flare up more prominently when changes are made if I do it this way. Might be out of scope, but is a consideration. 
+ - What if the User has to make a new Google account for some reason? The Player would hold the data associated with the Google account - but Auth would still need to be the same. 
+ - ~~Makes me think that User -> Player -> Profile is actually the basic hierarchy of tables.~~ Player and Profile are separate and Player is about actions and data relevant to interacting with the site. Profile would be established so they could set up their information and would provide clearer separation of concerns when it comes to associating data and querying, as Offers ~~will be found based on Profile data more than anything~~. 
+ - So what does the Player model actually need to do then? How is it different from a User?
+   - It would hold data not pertaining to Auth or personal information.
+ - **Actually I think the data I was thinking would go into a Profile is fine on the Player model.** The scope has to be limited, and we arent including things like profile photos or a plethora of other information necessarily. This seems like it would be reasonable to abstract later if the app turned into a sharable referral link platform or required more of a social media type of implementation. That solves the abstraction issue between User and Player as well. 
