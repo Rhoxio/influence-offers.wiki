@@ -31,7 +31,7 @@ Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model 
    - AJAX would include: Search, Modals (maybe?), and button events.
  - Will set up namespaced API routes with JSON rendering using jbuilder - just makes sense as this may need to be ported later anyway as apps like this age up.
  - Simplifies the data transmission layer and helps me keep scope in check.
- - Allows for me to use CSRF instead of having to deal with oAuth2 sessions/tokens with password_grant or something similar. Just easier overall and will save me time and effort instead of having to tinker with the Doorkeeper gem.
+ - Allows for me to use CSRF instead of having to deal with oAuth2 sessions/tokens with password_grant or something similar. Just easier overall and will save me time and effort instead of having to tinker with the [Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper) gem.
  - Makes implementing oAuth logins for Google and Apple much more straightforward. (Out-of-scope due to private ENV keys, but would be ideal for a more complete app.)
  - Requires a different approach for unit testing API routes, but integration testing should be very similar if not exactly the same
  - AJAX requests don't have much edge-casing as far as I can tell - context should stay in scope as long as I correctly abstract the React components.
@@ -47,11 +47,13 @@ Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model 
 ## Scope
 
 #### Directions Consideration
-I think I'll just follow the directions explicitly and keep the Player model as the baseline. Abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending might be seen as "overengineering" in a sense. I definitely don't want to do that, and while I think the plan I had going (see below under Larger Concerns) makes sense for an app that would live in the wild or require more delineation later. 
+I think I'll just follow the directions explicitly and keep the Player model as the baseline. Abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending is as "overengineering". I definitely don't want to do that, and while I think the plan I had going (see below under Larger Concerns) makes sense for an app that would live in the wild or require more delineation later. 
 
-I'll leave the above notes in (see below under Larger Concerns), but I do think the simpler Player model as the auth source is more what they are asking for and they may have reasons that weren't explicitly stated. This is a situation where I feel like trusting the process and what the architects provided me is a better exercise than using my time to expand scope past what could be considered reasonable. 
+I'll leave the notes in (see below under Larger Concerns), but I do think the simpler Player model as the auth source is more what they are asking for and they may have reasons that weren't explicitly stated. This is a situation where I feel like trusting the process and what the architects provided me is a better exercise than using my time to expand scope past what could be considered reasonable. 
 
-I think the suggestion engine based on claimed Offers and their tags is scope enough to show that I can create something that uses data as an aggregate reference. 
+I think the suggestion engine based on claimed Offers and their tags is scope enough to show that I can create something that uses data as an aggregate reference. It feels like a natural extension of the app. 
+
+Adding in flexible age ranges would provide much better results overall. 
 
 ### User Stories
 
