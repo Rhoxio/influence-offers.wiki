@@ -72,7 +72,7 @@ gender STRING[male, female, nonbinary]
 [devise_attrs] *
 ```
 
-### Claimed Offers
+#### Claimed Offers
 ```ruby
 player_id INT
 offer_id INT
