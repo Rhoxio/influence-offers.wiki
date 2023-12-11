@@ -3,7 +3,24 @@ KISS. Build the functionality asked for in the requirements doc and add reasonab
 
 I will create a system that allows for flexibility in results and reacts to previous interactions using aggregated data. I think this plus the support systems with spec, ActiveAdmin, and the addition of search functionality will be more than enough to show domain knowledge and expertise.
 
-Ultimately, I aim to both follow the directions and add my own twist to it through reasonably scoped additions to the user stories provided. 
+Ultimately, I aim to both follow the directions and add my own twist to it through reasonably scoped additions to the user stories provided.
+
+## Dependencies and Initial Setup:
+Install Rails 7.1.2 ✅
+
+Install Shakapacker and React Deps ✅
+
+Install ActiveAdmin, Devise, Pry, and awesome_print ✅
+
+Install Rspec ✅
+
+Set Up Postgres and Create Databases ✅ 
+
+Generate Devise Player/Schema
+
+Generate Devise Views
+
+Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers) 
 
 ## Tech Choices
 ### Strict React Rendering vs ERB Templates w/ AJAX & Mixed React
@@ -122,22 +139,6 @@ offer_id INT
 
 ***
 
-## Dependencies and Initial Setup:
-Install Rails 7.1.2 ✅
-
-Install Shakapacker and React Deps ✅
-
-Install ActiveAdmin, Devise, Pry, and awesome_print ✅
-
-Install Rspec ✅
-
-Set Up Postgres and Create Databases ✅ 
-
-Generate Devise Player/Schema
-
-Generate Devise Views
-
-Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers)
 
 ## Larger Concerns (Out of Scope)
 
