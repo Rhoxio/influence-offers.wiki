@@ -10,7 +10,7 @@ Install Rails 7.1.2 ✅
 
 Install Shakapacker and React Deps ✅
 
-Install ActiveAdmin, Devise, Pry, Faker, and awesome_print ✅
+Install ActiveAdmin, Devise, Pry, Faker, FactoryBot and awesome_print ✅
 
 Install Rspec ✅
 
@@ -21,6 +21,58 @@ Generate Devise Player/Schema
 Generate Devise Views
 
 Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers) 
+
+## TODOs
+Test as you build things. Audit the tests after each major milestone and consider edge-casing and error handling.
+
+I might set up a Trello board for this and get more granular, but I wanted to get the basics written out first:
+*** 
+#### Initial Modeling/Schema
+ - Finish Lib/Gem Setup
+ - Build out Player modeling/schema
+ - Build out Offer modeling/schema
+ - Build out Tag modeling/schema
+   - Set up mock data using Faker and FactoryBot
+   - Audit tests for three models in their baseline, set system expectations
+ - Set up relationship linkages
+   - claimed_offers
+   - offer_tags
+ - Stop and audit tests. Rescope if necessary, move on if rabbit-holing
+ - Test actual scope of Suggestion feature. Rescope or redesign code as necessary.
+   - Set it up as a Service. Consider code design concerns, as it needs to work for static views and AJAX
+   - Test generalized results
+***
+#### UI/UX and React 
+ - Create Mobile Breakpoints (SCSS)
+ - Draft baseline design, consider UI/UX
+   - Mobile-first (makes sense)
+ - Choose Colors w/ [Colormind](http://colormind.io/)
+ - Create Layout, Nav, Buttons
+   - Thinking I can just omit a CSS framework/lib. Much of it will be grids and flex elements. Lots of reuse due to React components, so atomicity isn't as much of a concern overall since the scope is relatively narrow.
+ - Create Front Page
+ - Create Login/Session screen
+   - Devise views
+ - Create Search/Suggest Screen(s)
+   - Scope UX for screen, might delineate with tabs or add call to action like "Discover!" button and "Search" button in close proximity.
+ - Create Components needed for Orders, Tags, etc. 
+ - Get basic display of Offers working.
+
+***
+
+#### API
+ - Set up API controller with route for `POST /offer/1/claim`
+ - Ensure that access control is gated appropriately.
+ - Set up API-specific error handling responses
+
+#### API Actions & React State
+ - Set up buttons to send POST to API for Offer Claims
+ - React state management for POST and GET data
+ - Set up AJAX Search results baseline
+   - Start with term search
+   - Then Tag filter
+
+#### Revisit or Build Suggestion System 
+ - Need more scope to add more here - need to see how the queries play together with the data and plan from there. This is something that I know will have scope changes, so I'm not digging super deep into it at the moment. 
 
 ## Tech Choices
 ### Strict React Rendering vs ERB Templates w/ AJAX & Mixed React
@@ -157,13 +209,6 @@ gender STRING[male, female, nonbinary, declined]
 [devise_attrs] *
 ```
 
-#### Claimed Offers
-```ruby
-player_id INT
-offer_id INT
-```
-
-
 #### Offers 
 ```ruby
 has_many: :tags [TAG]
@@ -176,6 +221,12 @@ age_min INT -> LOWER bound
 
 description TEXT
 total_claimed INT
+```
+
+#### Claimed Offers
+```ruby
+player_id INT
+offer_id INT
 ```
 
 #### Tags 
