@@ -3,7 +3,7 @@ KISS. Build the functionality asked for in the requirements doc and add reasonab
 
 I will create a system that allows for flexibility in results and reacts to previous interactions using aggregated data. I think this plus the support systems with spec, ActiveAdmin, and the addition of search functionality will be more than enough to show domain knowledge and expertise.
 
-I aim to both follow the directions and add my own twist to it through reasonably scoped additions to the user stories provided. 
+Ultimately, I aim to both follow the directions and add my own twist to it through reasonably scoped additions to the user stories provided. 
 
 ## Tech Choices
 ### Strict React Rendering vs ERB Templates w/ AJAX & Mixed React
