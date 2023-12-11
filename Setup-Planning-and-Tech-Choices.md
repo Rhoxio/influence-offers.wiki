@@ -50,14 +50,15 @@ I think the suggestion engine based on claimed rewards and their tags is scope e
 If the two main criteria for baseline functionality are `age` and `gender` data, setting up acceptable filters using a scoped query with args is probably the way to go. 
 
 Acceptable criteria for a suggestion would go as follows:
- - +-~3 as it pertains to Age by default with ability to edit custom range. `scope :in_age_range, where(:target_age => (player.age - threshold)...(player.age + threshold))` or something similar.
+ - +-~3 as it pertains to Age by default with ability to edit custom range. `scope :in_age_range, (player_age) -> {where(:target_age => (player_age - age_flexibility)...(player_age + age_flexibility))}` or something similar.
+ - Might just want to include a `low_end_age` and `high_end_age`. I think this is easier and less confusing/more customizable overall...
  - Matching gender, if non-binary or declined to answer incorporate both. 
  - Relevancy by `total_offers_claimed` & same `tags` as previously claimed offers.
    - Hierarchically, Age > Gender > Tags Aggregate (?), this is subjective and would require actionable metrics but seems to make sense to me overall. 
    - If claimed Offers, include aggregated relevant tags as first-class results.
    - If no previously claimed offers, default.
    
-Offers will need their own `target_age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole. It doesn't belong on `Game` as certain offers, like 'free play time', may appeal more to one group than something like 'free premium currency'. This may also play into the Tagging system as well, as people claiming 'play time' offers more often than 'currency' tags would be quite relevant.
+Offers will need their own `target_age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole. This may also play into the Tagging system as well, as people claiming 'play time' offers more often than 'currency' tags would be quite relevant, or seeing people taking Offers on 'earn cash' tags or something would be relevant as well. It can work both ways.
 
 ## Data Modeling
 
@@ -76,6 +77,7 @@ gender STRING[male, female, nonbinary]
 player_id INT
 offer_id INT
 ```
+
 
 #### Offers 
 ```ruby
