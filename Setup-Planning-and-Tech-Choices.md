@@ -35,31 +35,71 @@ As for having a standardized User model be labeled as Player in the system is ma
    - It would hold data not pertaining to Auth or personal information.
  - **Actually I think the data I was thinking would go into a Profile is fine on the Player model.** The scope has to be limited, and we arent including things like profile photos or a plethora of other information necessarily. This seems like it would be reasonable to abstract later if the app turned into a sharable referral link platform or required more of a social media type of implementation. That solves the abstraction issue between User and Player as well. 
 
+#### Update After Directions Consideration
+I think I'll just follow the directions more explicitly and keep the Player model as the baseline. The abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending might be seen as "overengineering" in a sense. I definitely don't want to do that, and while I think the plan I had going makes sense for an app that would live in the wild or require more delineation later. 
+
+I'll leave the above notes in, but I do think the simpler Player model as the auth source is more what they are asking for and they may have reasons that weren't explicitly stated. This means that I can focus more on UI/UX if anything.
+
+I am also eliminating the Game model. I remember talking with Daniel about how the rewards can go both ways - meaning you can claim something in a game or you can claim something for an action like playing a game for a certain amount of time. It introduces too much complexity and explodes the scope of the app's ability to be assessed and completed in a reasonable timeframe.
+
+I think the suggestion engine based on claimed rewards and their tags is scope enough to show that I can create something that uses data as an aggregate reference. 
+
+***
+
 ### Search and Suggestion Concerns
 If the two main criteria for baseline functionality are `age` and `gender` data, setting up acceptable filters using a scoped query with args is probably the way to go. 
 
 Acceptable criteria for a suggestion would go as follows:
  - +-~3 as it pertains to Age. 
  - Matching gender, if non-binary or declined to answer incorporate both. 
- - Relevancy by `total_rewards_claimed` & same `tags` as previously claimed rewards.
-   - If no previously claimed rewards, default.
+ - Relevancy by `total_offers_claimed` & same `tags` as previously claimed offers.
+   - Hierarchically, Age > Gender > Tags (?), this is subjective and would require actionable metrics but seems to make sense to me overall. 
    - If claimed rewards, include aggregated relevant tags as first-class results.
    - If more rewards for specific game, suggest as first-class results.
-   - Hierarchically, Game > Age > Gender > Tags (?), this is subjective and would require actionable metrics but seems to make sense to me overall. 
-
+   - If no previously claimed offers, default.
+   
 Offers will need their own `target_age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole. It doesn't belong on `Game` as certain offers, like 'free play time', may appeal more to one group than something like 'free premium currency'. This may also play into the Tagging system as well, as people claiming 'play time' offers more often than 'currency' tags would be quite relevant.
 
-#### Offers
-`Offers` will be the baseline table. 
-```ruby
-has_many: :tags
-has_one: :game 
+## Data Modeling
 
-title
-target_age
-description
-total_claimed
+#### Players
+```ruby
+has_many :claimed_offers [OFFER]
+
+email STRING
+age INT
+gender STRING[male, female, nonbinary]
+[devise_attrs] *
 ```
+
+### Claimed Offers
+```ruby
+player_id INT
+offer_id INT
+```
+
+#### Offers 
+```ruby
+has_many: :tags [TAG]
+
+title STRING
+target_age INT
+description TEXT
+total_claimed INT
+```
+
+#### Tags 
+```ruby
+name STRING
+slug STRING
+```
+
+#### Offer Tags
+```ruby
+tag_id INT
+offer_id INT
+```
+
 ***
 
 ## Dependencies and Initial Setup:
@@ -73,8 +113,8 @@ Install Rspec ✅
 
 Set Up Postgres and Create Databases ✅ 
 
-Generate Devise User/Schema
+Generate Devise Player/Schema
 
 Generate Devise Views
 
-Set Up ActiveAdmin (Generate the styles, run setup, check that the User model registers)
+Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers)
