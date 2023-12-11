@@ -51,7 +51,7 @@ As a Player, I should be able to search for offers based on a keyword and tags
 
 As a Player, I should receive suggestions based on previous Offers I have accepted
 
-As an Admin, I should be able to create new Offers
+As an Admin, I should be able to CRUD Offers
 
 As an Admin, I should be able to Tag Offers
 
