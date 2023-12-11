@@ -40,10 +40,11 @@ Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model 
  - Keeping templates consistent for multi-item containers (like search results and/or tiled child elements) could introduce anti-DRY patterns if I'm not careful about rendering React components on page-load. I need to ensure that the displays for elements are kept in the same hierarchies, or I'll have duplications and maintenance headaches/poor architecture. 
  - API actions should theoretically live in their own namespaced controllers. This means that I might need to add load paths and ensure that the routes.rb file actually points to the correct controller. Will probably require a different set of non-default access control in the API controller (can't remember exactly how to set this up for GET routes... may be a moot point for those anyway depending on search implementation, POST is simple and defaults are widely present and accounted for)
  - Need to set up a helper to pull the CSRF from the layout in React. Don't do this in every component - pass it as props in the right spot and don't have the DOM query for it every time a request is made (best to do, and I don't think putting it in state is the right spot for it either due to it not needing/having the ability to be persisted between pages).
+ - Could end up having the suggestion system pull data that's not ordered correctly or is not hierarchically relevant. Ideally, I would like to use scoped queries for most of this, but ordering the queries correctly while keeping them chainable and ultimately encapsulated may be important considerations. Testing these against reasonable mocked data is probably the best way to go. Probably sandbox results in tests to check actual consistency as Taggings and Order acceptance grows.
 
 ***
 
-## Scope Wrangling
+## Scope
 
 #### Directions Consideration
 I think I'll just follow the directions explicitly and keep the Player model as the baseline. Abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending might be seen as "overengineering" in a sense. I definitely don't want to do that, and while I think the plan I had going (see below under Larger Concerns) makes sense for an app that would live in the wild or require more delineation later. 
@@ -54,30 +55,80 @@ I think the suggestion engine based on claimed Offers and their tags is scope en
 
 ### User Stories
 
- - As a player I need to be able to sign in / register with my unique user name and password.  
+ - As a player I need to be able to sign in / register with my unique user name and password. 
+   - Nav Header in Layout with Dynamic Buttons
+   - Front page with call to action based on session status
+     - Redirect to Offers screen if session
+     - Redirect to Front **if NO** session
+   - Set up Devise for the Player model.
+   - Set up Login functionality
+      - Screen for Login/Logout/Signup as Static pages - doesn't need a React component necessarily
+      - Links/Buttons to session actions/views and relevant delegation
+      - Routes
+      - Error handling 
 
  - Once authorized, Players are taken to the Offers page with a list of Offers descriptions that are targeted for them (based on their age and gender). 
+   - Suggestion/Search screen
+   - Suggestion architecture
+     - Dependent on Login/Session
+     - Dependent on Player age and gender data
+     - Dependent on Offer modeling and Tag linkages
+   - Routes
+   - Error Handling
 
- - As a Player I can chose to claim an offer.  
+ - As a Player I can chose to claim an offer. 
+   - API Route for `POST /offer/1/claim`
+   - Button for action
+   - React components for live updating
+   - Dependent on Offer and Player through `claimed_offers`
+   - Error Handling, correct HTTP responses on API calls. 
 
  - As a Player I should be able to view the list of the Offers I already claimed, or chose a new one. 
+   - Screen to view Claimed Offers
+   - Button/Link 'back' for navigation to Suggested/Offers
+   - Other relevant info? (Not sure - need to build the page and see if other data becomes relevant)
 
 #### Additional Stories
 
- - As a Player, I should be able to search for offers based on a keyword and tags
+ - As a Player, I should be able to search for offers based on a keyword AND tags
+   - Suggestion/Search screen
+   - Suggestion architecture
+     - Dependent on Login/Session
+     - Dependent on Player age and gender data
+     - Dependent on Offer modeling and Tag linkages
+   - React UI for Offer elements
+     - Components for Offer, OfferList, OfferSearch, TagList, etc.
+     - CSRF Helper for POST requests
 
  - As a Player, I should receive suggestions based on previous Offers I have accepted
+   - Suggestion/Search screen
+   - Suggestion architecture
+     - Dependent on Login/Session
+     - Dependent on Player age and gender data
+     - Dependent on Offer modeling and Tag linkages
+   - React UI for Offer elements
+     - Components for Offer, OfferList, OfferSearch, TagList, etc.
+     - CSRF Helper for POST requests
 
  - As an Admin, I should be able to CRUD Offers
+   - ActiveAdmin page for Offers
+   - Offer architecture setup
 
  - As an Admin, I should be able CRUD Tags
+   - ActiveAdmin page for Tags
+   - Tag modeling set up
 
  - As an Admin, I should be able to add Tags to Offers
+   - Multi-select or Checkboxes to assign Tags in ActiveAdmin
+   - Tags architecture, modeling
+   - Relationship to Offers through `offer.tags`
 
 ***
 
 ### Search and Suggestion Concerns
 If the two main criteria for baseline functionality are `age` and `gender` data, setting up acceptable filters using a scoped query with args is probably the way to go. 
+
+**I am still in the process of deciding wether or not to add a upper and lower threshold or use the static `age_max` and `age_min` attributes.  Leaning toward static attributes to reduce edge-casing and provide better control.** 
 
 Acceptable criteria for a suggestion would go as follows:
  - +-~3 as it pertains to Age by default with ability to edit custom range. `scope :in_age_range, (player_age) -> {where(:age => (player_age - age_flexibility)...(player_age + age_flexibility))}` or something similar.
