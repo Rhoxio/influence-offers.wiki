@@ -50,12 +50,11 @@ I think the suggestion engine based on claimed rewards and their tags is scope e
 If the two main criteria for baseline functionality are `age` and `gender` data, setting up acceptable filters using a scoped query with args is probably the way to go. 
 
 Acceptable criteria for a suggestion would go as follows:
- - +-~3 as it pertains to Age. 
+ - +-~3 as it pertains to Age. `scope :in_age_range, where(:target_age => (player.age - threshold)...(player.age + threshold))` or something similar.
  - Matching gender, if non-binary or declined to answer incorporate both. 
  - Relevancy by `total_offers_claimed` & same `tags` as previously claimed offers.
-   - Hierarchically, Age > Gender > Tags (?), this is subjective and would require actionable metrics but seems to make sense to me overall. 
-   - If claimed rewards, include aggregated relevant tags as first-class results.
-   - If more rewards for specific game, suggest as first-class results.
+   - Hierarchically, Age > Gender > Tags Aggregate (?), this is subjective and would require actionable metrics but seems to make sense to me overall. 
+   - If claimed Offers, include aggregated relevant tags as first-class results.
    - If no previously claimed offers, default.
    
 Offers will need their own `target_age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole. It doesn't belong on `Game` as certain offers, like 'free play time', may appeal more to one group than something like 'free premium currency'. This may also play into the Tagging system as well, as people claiming 'play time' offers more often than 'currency' tags would be quite relevant.
