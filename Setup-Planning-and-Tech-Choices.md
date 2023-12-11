@@ -15,13 +15,13 @@ Ultimately, I aim to both follow the directions and add my own twist to it throu
  - Will set up namespaced API routes with JSON rendering using jbuilder - just makes sense as this may need to be ported later anyway as apps like this age up.
  - Simplifies the data transmission layer and helps me keep scope in check.
  - Allows for me to use CSRF instead of having to deal with oAuth2 sessions/tokens with password_grant or something similar. Just easier overall and will save me time and effort instead of having to tinker with the Doorkeeper gem.
- - Makes implementing oAuth logins for Google and Apple much more straightforward. 
+ - Makes implementing oAuth logins for Google and Apple much more straightforward. (Out-of-scope due to private ENV keys, but would be ideal for a more complete app.)
  - Requires a different approach for unit testing API routes, but integration testing should be very similar if not exactly the same
- - AJAX requests don't have edge-casing as far as I can tell - context should stay in scope as long as I correctly abstract the React components
+ - AJAX requests don't have much edge-casing as far as I can tell - context should stay in scope as long as I correctly abstract the React components.
 
 ### Potential Issues:
  - Keeping templates consistent for multi-item containers (like search results and/or tiled child elements) could introduce anti-DRY patterns if I'm not careful about rendering React components on page-load. I need to ensure that the displays for elements are kept in the same hierarchies, or I'll have duplications and maintenance headaches/poor architecture. 
- - API actions should theoretically live in their own controllers. This means that I might need to add load paths and ensure that the routes.rb file actually points to the correct controller. Will probably require a different set of non-default access control in the API controller (can't remember exactly how to set this up for GET routes... may be a moot point for those anyway, POST is simple and default)
+ - API actions should theoretically live in their own namespaced controllers. This means that I might need to add load paths and ensure that the routes.rb file actually points to the correct controller. Will probably require a different set of non-default access control in the API controller (can't remember exactly how to set this up for GET routes... may be a moot point for those anyway depending on search implementation, POST is simple and defaults are widely present and accounted for)
  - Need to set up a helper to pull the CSRF from the layout in React. Don't do this in every component - pass it as props in the right spot and don't have the DOM query for it every time a request is made (best to do, and I don't think putting it in state is the right spot for it either due to it not needing/having the ability to be persisted between pages).
 
 ***
@@ -29,31 +29,33 @@ Ultimately, I aim to both follow the directions and add my own twist to it throu
 ## Scope Wrangling
 
 #### Directions Consideration
-I think I'll just follow the directions more explicitly and keep the Player model as the baseline. Abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending might be seen as "overengineering" in a sense. I definitely don't want to do that, and while I think the plan I had going makes sense for an app that would live in the wild or require more delineation later. 
+I think I'll just follow the directions explicitly and keep the Player model as the baseline. Abstractions are good for larger apps, but I think that it will quickly fall out-of-scope if I create too many. This exercise is meant to show that I understand how to use the tools correctly, and I do have the feeling that overextending might be seen as "overengineering" in a sense. I definitely don't want to do that, and while I think the plan I had going (see below under Larger Concerns) makes sense for an app that would live in the wild or require more delineation later. 
 
-I'll leave the above notes in (see below under Larger Concerns), but I do think the simpler Player model as the auth source is more what they are asking for and they may have reasons that weren't explicitly stated.
+I'll leave the above notes in (see below under Larger Concerns), but I do think the simpler Player model as the auth source is more what they are asking for and they may have reasons that weren't explicitly stated. This is a situation where I feel like trusting the process and what the architects provided me is a better exercise than using my time to expand scope past what could be considered reasonable. 
 
-I think the suggestion engine based on claimed rewards and their tags is scope enough to show that I can create something that uses data as an aggregate reference. 
+I think the suggestion engine based on claimed Offers and their tags is scope enough to show that I can create something that uses data as an aggregate reference. 
 
 ### User Stories
 
-As a player I need to be able to sign in / register with my unique user name and password.  
+ - As a player I need to be able to sign in / register with my unique user name and password.  
 
-Once authorized, Players are taken to the Offers page with a list of Offers descriptions that are targeted for them (based on their age and gender). 
+ - Once authorized, Players are taken to the Offers page with a list of Offers descriptions that are targeted for them (based on their age and gender). 
 
-As a Player I can chose to claim an offer.  
+ - As a Player I can chose to claim an offer.  
 
-As a Player I should be able to view the list of the Offers I already claimed, or chose a new one. 
+ - As a Player I should be able to view the list of the Offers I already claimed, or chose a new one. 
 
 #### Additional Stories
 
-As a Player, I should be able to search for offers based on a keyword and tags
+ - As a Player, I should be able to search for offers based on a keyword and tags
 
-As a Player, I should receive suggestions based on previous Offers I have accepted
+ - As a Player, I should receive suggestions based on previous Offers I have accepted
 
-As an Admin, I should be able to CRUD Offers
+ - As an Admin, I should be able to CRUD Offers
 
-As an Admin, I should be able to Tag Offers
+ - As an Admin, I should be able CRUD Tags
+
+ - As an Admin, I should be able to add Tags to Offers
 
 ***
 
@@ -61,7 +63,7 @@ As an Admin, I should be able to Tag Offers
 If the two main criteria for baseline functionality are `age` and `gender` data, setting up acceptable filters using a scoped query with args is probably the way to go. 
 
 Acceptable criteria for a suggestion would go as follows:
- - +-~3 as it pertains to Age by default with ability to edit custom range. `scope :in_age_range, (player_age) -> {where(:target_age => (player_age - age_flexibility)...(player_age + age_flexibility))}` or something similar.
+ - +-~3 as it pertains to Age by default with ability to edit custom range. `scope :in_age_range, (player_age) -> {where(:age => (player_age - age_flexibility)...(player_age + age_flexibility))}` or something similar.
  - Might just want to include an `age_max` and `age_min`. Can use something like: `where("min <= :target AND max >= :target", target: player.age)`
  - Matching gender, if non-binary or declined to answer incorporate both. 
  - Relevancy by `total_offers_claimed` & same `tags` as previously claimed offers.
@@ -69,7 +71,9 @@ Acceptable criteria for a suggestion would go as follows:
    - If claimed Offers, include aggregated relevant tags as first-class results.
    - If no previously claimed offers, default.
    
-Offers will need their own `target_age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole. This may also play into the Tagging system as well, as people claiming 'play time' offers more often than 'currency' tags would be quite relevant, or seeing people taking Offers on 'earn cash' tags or something would be relevant as well. It can work both ways.
+Offers will need their own `age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole when compared against a range. It would be rare to find offers that are meant for someone who is exactly 35 for example, and an acceptable range seems to be a far more actionable and realistic way to suggest Offers. This may also play into the Tagging system as well, as people claiming 'play time' offers more often than 'currency' tags would be quite relevant, or seeing people taking Offers on 'earn cash' tags or something would be relevant as well. It can work both ways.
+
+If I had more time and domain knowledge about the target users, I might add in wild-card or create more efficacious combinatory suggestions. Keeping scope contained is important, but it was a thought I had that might have been able to help diversify picks once they have used the site for a while. 
 
 ## Data Modeling
 
@@ -79,7 +83,7 @@ has_many :claimed_offers [OFFER]
 
 email STRING
 age INT
-gender STRING[male, female, nonbinary]
+gender STRING[male, female, nonbinary, declined]
 [devise_attrs] *
 ```
 
@@ -95,8 +99,11 @@ offer_id INT
 has_many: :tags [TAG]
 
 title STRING
+
 target_age INT
-age_flexibility INT -> toward UPPER and LOWER bound, combinatory in query
+age_max INT -> UPPER bound
+age_min INT -> LOWER bound
+
 description TEXT
 total_claimed INT
 ```
