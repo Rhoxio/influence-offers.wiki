@@ -37,8 +37,8 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Set up relationship linkages
    - claimed_offers
    - offer_tags
- - Stop and audit tests. Rescope if necessary, move on if rabbit-holing
- - Test actual scope of Suggestion feature. Rescope or redesign code as necessary.
+ - Stop and audit tests.
+ - Test actual scope of Suggestion feature. Rescope if necessary, move on if rabbit-holing. (Can do this close to last if I need to, just requires context switch)
    - Set it up as a Service. Consider code design concerns, as it needs to work for static views and AJAX
    - Test generalized results
 ***
