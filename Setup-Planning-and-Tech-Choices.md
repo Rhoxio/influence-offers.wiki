@@ -10,7 +10,7 @@ Install Rails 7.1.2 ✅
 
 Install Shakapacker and React Deps ✅
 
-Install ActiveAdmin, Devise, Pry, and awesome_print ✅
+Install ActiveAdmin, Devise, Pry, Faker, and awesome_print ✅
 
 Install Rspec ✅
 
