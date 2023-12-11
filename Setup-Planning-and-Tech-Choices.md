@@ -71,9 +71,9 @@ Acceptable criteria for a suggestion would go as follows:
    - If claimed Offers, include aggregated relevant tags as first-class results.
    - If no previously claimed offers, default.
    
-Offers will need their own `age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole when compared against a range. It would be rare to find offers that are meant for someone who is exactly 35 for example, and an acceptable range seems to be a far more actionable and realistic way to suggest Offers. This may also play into the Tagging system as well, as people claiming 'play time' offers more often than 'currency' tags would be quite relevant, or seeing people taking Offers on 'earn cash' tags or something would be relevant as well. It can work both ways.
+Offers will need their own `target_age`, as delineation between offers would more than likely have an age component to them and is a more actionable metric for the system as a whole when compared against a range. It would be rare to find offers that are meant for someone who is exactly 35 for example, and an acceptable range seems to be a more effective way to suggest Offers. This may also play into the Tagging system as well, as people claiming 'play time' tagged Offers more often than 'currency' tagged Offers would be quite relevant, or seeing people taking Offers on 'earn cash' tags or something would be relevant as well. It can work both ways and appears to be in-line with what Daniel and I discussed during our meeting.
 
-If I had more time and domain knowledge about the target users, I might add in wild-card or create more efficacious combinatory suggestions. Keeping scope contained is important, but it was a thought I had that might have been able to help diversify picks once they have used the site for a while. 
+If I had more time and domain knowledge about the target users, I might add in wild-cards or create more efficacious combinatory suggestions. Keeping scope contained is important, but it was a thought I had that might have been able to help diversify picks once they have used the site for a while or could be part of an email campaign or something of that nature. 
 
 ## Data Modeling
 
