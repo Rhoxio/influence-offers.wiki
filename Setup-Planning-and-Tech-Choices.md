@@ -80,6 +80,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
 
 #### Revisit or Build Suggestion System 
  - Need more scope to add more here - need to see how the queries play together with the data and plan from there. This is something that I know will have scope changes, so I'm not digging super deep into it at the moment. 
+ - It seems to me like this needs to have some type of weighting system behind it. Query for all results that match and scope them based on closeness to `target_age`, number of matching tags, and heavy weight on a gender match. Exact scoring isn't clear yet, but this does make the most sense overall. I would normally use Opensearch for something like this, but I want to keep the technology dependencies low. Scoring a set of results won't be slow, because the dataset is small. Should work out fine. 
 
 ## Tech Choices
 ### Strict React Rendering vs ERB Templates w/ AJAX & Mixed React
