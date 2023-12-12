@@ -16,9 +16,9 @@ Install Rspec ✅
 
 Set Up Postgres and Create Databases ✅ 
 
-Generate Devise Player/Schema
+Generate Devise Player/Schema ✅ 
 
-Generate Devise Views
+Generate Devise Views ✅ 
 
 Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers) 
 
