@@ -22,6 +22,8 @@ Generate Devise Views
 
 Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers) 
 
+Write Initial readme (remove defaults, add links to gems and this document)
+
 ## TODOs
 Test as you build things. Audit the tests after each major milestone and consider edge-casing and error handling.
 
