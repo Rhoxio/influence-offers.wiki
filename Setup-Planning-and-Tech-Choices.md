@@ -58,7 +58,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
    - Devise views
  - Create Search/Suggest Screen(s)
    - Scope UX for screen, might delineate with tabs or add call to action like "Discover!" button and "Search" button in close proximity.
- - Create Components needed for Orders, Tags, etc. 
+ - Create Components needed for Offers, Tags, etc. 
  - Get basic display of Offers working.
 
 ***
@@ -96,7 +96,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Keeping templates consistent for multi-item containers (like search results and/or tiled child elements) could introduce anti-DRY patterns if I'm not careful about rendering React components on page-load. I need to ensure that the displays for elements are kept in the same hierarchies, or I'll have duplications and maintenance headaches/poor architecture. 
  - API actions should theoretically live in their own namespaced controllers. This means that I might need to add load paths and ensure that the routes.rb file actually points to the correct controller. Will probably require a different set of non-default access control in the API controller (can't remember exactly how to set this up for GET routes... may be a moot point for those anyway depending on search implementation, POST is simple and defaults are widely present and accounted for)
  - Need to set up a helper to pull the CSRF from the layout in React. Don't do this in every component - pass it as props in the right spot and don't have the DOM query for it every time a request is made (best to do, and I don't think putting it in state is the right spot for it either due to it not needing/having the ability to be persisted between pages).
- - Could end up having the suggestion system pull data that's not ordered correctly or is not hierarchically relevant. Ideally, I would like to use scoped queries for most of this, but ordering the queries correctly while keeping them chainable and ultimately encapsulated may be important considerations. Testing these against reasonable mocked data is probably the best way to go. Probably sandbox results in tests to check actual consistency as Taggings and Order acceptance grows.
+ - Could end up having the suggestion system pull data that's not ordered correctly or is not hierarchically relevant. Ideally, I would like to use scoped queries for most of this, but ordering the queries correctly while keeping them chainable and ultimately encapsulated may be important considerations. Testing these against reasonable mocked data is probably the best way to go. Probably sandbox results in tests to check actual consistency as Taggings and Offer acceptance grows.
 
 ***
 
