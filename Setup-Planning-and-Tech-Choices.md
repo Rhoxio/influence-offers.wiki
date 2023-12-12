@@ -36,7 +36,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Build out Offer modeling/schema ✅ 
  - Validations & Tests for Offer ✅ 
  - Build out Tag modeling/schema
-   - Set up mock data using Faker and FactoryBot
+   - Set up mock data using Faker and FactoryBot 🤔 
    - Audit tests for three models in their baseline, set system expectations
  - Validations & Tests for Tag 
  - Set up relationship linkages
