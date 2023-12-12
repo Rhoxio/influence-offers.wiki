@@ -30,14 +30,14 @@ Test as you build things. Audit the tests after each major milestone and conside
 I might set up a Trello board for this and get more granular, but I wanted to get the basics written out first:
 *** 
 #### Initial Modeling/Schema
- - Finish Lib/Gem Setup
- - Build out Player modeling/schema
- - Build out Offer modeling/schema
+ - Finish Lib/Gem Setup ✅ 
+ - Build out Player modeling/schema ✅ 
+ - Build out Offer modeling/schema ✅ 
  - Build out Tag modeling/schema
    - Set up mock data using Faker and FactoryBot
    - Audit tests for three models in their baseline, set system expectations
  - Set up relationship linkages
-   - claimed_offers
+   - claimed_offers ✅ 
    - offer_tags
  - Stop and audit tests.
  - Set up `seeds.rb` with reasonable Dev env variance and expectations. 
