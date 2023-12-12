@@ -47,6 +47,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
 ***
 #### UI/UX and React 
  - Create Mobile Breakpoints (SCSS)
+ - Choose a Font
  - Draft baseline design, consider UI/UX
    - Mobile-first (makes sense)
  - Choose Colors w/ [Colormind](http://colormind.io/)
