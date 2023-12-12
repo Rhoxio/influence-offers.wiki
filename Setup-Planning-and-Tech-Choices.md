@@ -190,7 +190,7 @@ If the two main criteria for baseline functionality are `age` and `gender` data,
 
 Acceptable criteria for a suggestion would go as follows:
  - +-~3 as it pertains to Age by default with ability to edit custom range. `scope :in_age_range, (player_age) -> {where(:age => (player_age - age_flexibility)...(player_age + age_flexibility))}` or something similar.
- - Might just want to include an `age_max` and `age_min`. Can use something like: `where("min <= :target AND max >= :target", target: player.age)`
+ - Might just want to include an `max_age` and `min_age`. Can use something like: `where("min <= :target AND max >= :target", target: player.age)`
  - Matching gender, if non-binary or declined to answer incorporate both. 
  - Relevancy by `total_offers_claimed` & same `tags` as previously claimed offers.
    - Hierarchically, Age > Gender > Tags Aggregate (?), this is subjective and would require actionable metrics but seems to make sense to me overall. 
@@ -220,8 +220,8 @@ has_many: :tags [TAG]
 title STRING
 
 target_age INT
-age_max INT -> UPPER bound
-age_min INT -> LOWER bound
+max_age INT -> UPPER bound
+min_age INT -> LOWER bound
 
 description TEXT
 total_claimed INT
