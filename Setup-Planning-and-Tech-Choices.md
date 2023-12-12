@@ -20,7 +20,7 @@ Generate Devise Player/Schema ✅
 
 Generate Devise Views ✅ 
 
-Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers) 
+Set Up ActiveAdmin (Generate the styles, run setup, check that the Player model registers) ✅ 
 
 Write Initial readme (remove defaults, add links to gems and this document)
 
