@@ -52,14 +52,14 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Review Pull Request for `modeling` branch and merge ✅
 ***
 #### UI/UX and React 
- - Create Mobile Breakpoints (SCSS)
- - Choose a Font
- - Draft baseline design, consider UI/UX
+ - Create Mobile Breakpoints (SCSS) ✅
+ - Choose a Font ✅
+ - Draft baseline design, consider UI/UX ✅
    - Mobile-first (makes sense)
- - Choose Colors w/ [Colormind](http://colormind.io/)
- - Create Layout, Nav, Buttons
-   - Thinking I can just omit a CSS framework/lib. Much of it will be grids and flex elements. Lots of reuse due to React components, so atomicity isn't as much of a concern overall since the scope is relatively narrow.
- - Create Front Page
+ - Choose Colors w/ [Colormind](http://colormind.io/) ✅
+ - Create Layout, Nav, Buttons ✅
+   - Thinking I can just omit a CSS framework/lib. Much of it will be grids and flex elements. Lots of reuse due to React components, so atomicity isn't as much of a concern overall since the scope is relatively narrow. ✅
+ - Create Front Page ✅
  - Create Login/Session screen
    - Devise views
  - Create Search/Suggest Screen(s)
