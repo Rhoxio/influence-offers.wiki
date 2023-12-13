@@ -80,8 +80,8 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Set up AJAX Search results baseline
    - Start with term search
    - Then Tag filter
-
-#### Revisit or Build Suggestion System 
+***
+#### Build Suggestion System 
 
 My initial idea is to aggregate results and assign `weight` based on these factors:
  - Matching Tags from previous Claimed Offers
