@@ -49,7 +49,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Test actual scope of Suggestion feature. Rescope if necessary, move on if rabbit-holing. (Can do this close to last if I need to, just requires context switch) ✅
    - Set it up as a Service. Consider code design concerns, as it needs to work for static views and AJAX ➡️ 
    - Test generalized results ➡️ 
- - Review Pull Request for `modeling` branch and merge
+ - Review Pull Request for `modeling` branch and merge ✅
 ***
 #### UI/UX and React 
  - Create Mobile Breakpoints (SCSS)
