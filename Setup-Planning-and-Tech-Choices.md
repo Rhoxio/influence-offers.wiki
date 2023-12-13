@@ -43,7 +43,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
    - claimed_offers ✅ 
    - offer_tags ✅ 
  - Stop and audit tests.
-   - Tests were pretty comprehensive on my initial pass. Adding any more would breach into duplicating checks between Unit and Integration tests in the relationship modeling.
+   - Tests were pretty comprehensive on my initial pass. Adding any more relationship tests would breach into duplicating checks between Unit and Integration tests in the relationship modeling. This isn't bad in some cases, but could produce maintenance issues later. I don't see a good reason to do it right now.
    - Will add tests for upper and lower bounds expectations with `#assign_default_max_and_min` functionality really quick. Just want to make sure that those edges are covered in case the bounds move up or down eventually.
  - Set up `seeds.rb` with reasonable Dev env variance and expectations. 
  - Test actual scope of Suggestion feature. Rescope if necessary, move on if rabbit-holing. (Can do this close to last if I need to, just requires context switch)
