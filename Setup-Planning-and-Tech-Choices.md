@@ -81,8 +81,24 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
    - Then Tag filter
 
 #### Revisit or Build Suggestion System 
- - Need more scope to add more here - need to see how the queries play together with the data and plan from there. This is something that I know will have scope changes, so I'm not digging super deep into it at the moment. 
- - It seems to me like this needs to have some type of weighting system behind it. Query for all results that match and scope them based on closeness to `target_age`, number of matching tags, and heavy weight on a gender match. Exact scoring isn't clear yet, but this does make the most sense overall. I would normally use Opensearch for something like this, but I want to keep the technology dependencies low. Scoring a set of results won't be slow, because the dataset is small. Should work out fine. 
+
+My initial idea is to aggregate results and assign `weight` based on these factors:
+ - Matching Tags from previous Claimed Offers
+   - Multiplicative modifier if more than one tag is matching, 1.2x or something
+   - Medium weight if single match
+ - Matching Gender
+   - 0 weight if `declined` or `nonbinary`
+   - Must be a gender match if `male` or `female`
+ - Matching Ages
+   - High weight if exactly on `target_age`
+   - Scaling weight based on distance from `target_age`, `(base / distance).round` or something
+   - Must be in range between `max_age` and `min_age` to appear in Suggestions at all
+
+In order for scaling weights to work, I will probably use a scale that uses integers ( no floats), meaning the min and max scaling factor will be `>= 0 .. 100` or so. This should provide enough granularity to give back actionable ordered results.
+
+ - Need more scope to add more here - need to see how the queries play together with the data and plan from there. This is something that I know will have scope changes, so I'm not digging super deep into it at the moment.
+ - **It seems to me like this needs to have some type of weighting system behind it. (YES IT DID)** Query for all results that match and scope them based on closeness to `target_age`, number of matching tags, and heavy weight on a gender match. Exact scoring isn't clear yet, but this does make the most sense overall. I would normally use Opensearch for something like this, but I want to keep the technology dependencies low. Scoring a set of results won't be slow, because the dataset is small. Should work out fine. **DETAILS ABOVE OUTLINE THOUGHTS**
+
 
 ## Tech Choices
 ### Strict React Rendering vs ERB Templates w/ AJAX & Mixed React
