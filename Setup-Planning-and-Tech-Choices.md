@@ -64,8 +64,9 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
    - Devise views ✅
  - Set up Devise parameter acceptance  ✅
  - Set up Devise Redirects ✅
- - Create Search/Suggest Screen(s)
-   - Scope UX for screen, might delineate with tabs or add call to action like "Discover!" button and "Search" button in close proximity.
+ - Create View Claimed Offers screen ✅
+ - Create Discover Screen ✅
+   - Scope UX for screen, might delineate with tabs or add call to action like "Discover!" button and "Search" button in close proximity. ➡️ 
  - Create Components needed for Offers, Tags, etc. 
  - Get basic display of Offers working.
 
