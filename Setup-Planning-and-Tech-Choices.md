@@ -87,6 +87,9 @@ My initial idea is to aggregate results and assign `weight` based on these facto
  - Matching Tags from previous Claimed Offers
    - Multiplicative modifier if more than one tag is matching, 1.2x or something
    - Medium weight if single match
+ - Popularity of Offer
+   - Medium score, additive, if offer is popular
+   - Popularity scored by number of Claims made on Offer
  - Matching Gender
    - 0 weight if `declined` or `nonbinary`
    - Must be a gender match if `male` or `female`
