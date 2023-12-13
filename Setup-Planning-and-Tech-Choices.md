@@ -46,9 +46,10 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
    - Tests were pretty comprehensive on my initial pass. Adding any more relationship tests would breach into duplicating checks between Unit and Integration tests in the relationship modeling. This isn't bad in some cases, but could produce maintenance issues later. I don't see a good reason to do it right now as the behavior is very default. ✅ 
    - Will add tests for upper and lower bounds expectations with `#assign_default_max_and_min` functionality really quick. Just want to make sure that those edges are covered in case the bounds move up or down eventually. ✅ 
  - Set up `seeds.rb` with reasonable Dev env variance and expectations. ✅ 
- - Test actual scope of Suggestion feature. Rescope if necessary, move on if rabbit-holing. (Can do this close to last if I need to, just requires context switch)
-   - Set it up as a Service. Consider code design concerns, as it needs to work for static views and AJAX
-   - Test generalized results
+ - Test actual scope of Suggestion feature. Rescope if necessary, move on if rabbit-holing. (Can do this close to last if I need to, just requires context switch) ✅
+   - Set it up as a Service. Consider code design concerns, as it needs to work for static views and AJAX ➡️ 
+   - Test generalized results ➡️ 
+ - Review Pull Request for `modeling` branch and merge
 ***
 #### UI/UX and React 
  - Create Mobile Breakpoints (SCSS)
