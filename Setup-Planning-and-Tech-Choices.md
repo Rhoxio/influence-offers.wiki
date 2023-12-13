@@ -69,6 +69,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
    - Scope UX for screen, might delineate with tabs or add call to action like "Discover!" button and "Search" button in close proximity. ➡️ 
  - Create Components needed for Offers, Tags, etc. 
    - Ran into a big issue but resolved it: [Pull Request Here](https://github.com/Rhoxio/influence-offers/pull/3) ✅
+   - Ended up using [react_on_rails](https://www.shakacode.com/react-on-rails/docs/guides/tutorial/) instead. 
  - Get basic display of Offers working.
 
 ***
