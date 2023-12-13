@@ -60,8 +60,10 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Create Layout, Nav, Buttons ✅
    - Thinking I can just omit a CSS framework/lib. Much of it will be grids and flex elements. Lots of reuse due to React components, so atomicity isn't as much of a concern overall since the scope is relatively narrow. ✅
  - Create Front Page ✅
- - Create Login/Session screen
-   - Devise views
+ - Create Login/Session screen ✅
+   - Devise views ✅
+ - Set up Devise parameter acceptance  ✅
+ - Set up Devise Redirects ✅
  - Create Search/Suggest Screen(s)
    - Scope UX for screen, might delineate with tabs or add call to action like "Discover!" button and "Search" button in close proximity.
  - Create Components needed for Offers, Tags, etc. 
