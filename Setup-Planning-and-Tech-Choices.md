@@ -35,13 +35,13 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Validations & Tests for Player ✅ 
  - Build out Offer modeling/schema ✅ 
  - Validations & Tests for Offer ✅ 
- - Build out Tag modeling/schema
-   - Set up mock data using Faker and FactoryBot 🤔 
+ - Build out Tag modeling/schema ✅ 
+   - Set up mock data using Faker and FactoryBot ✅  
    - Audit tests for three models in their baseline, set system expectations
- - Validations & Tests for Tag 
- - Set up relationship linkages
+ - Validations & Tests for Tag ✅ 
+ - Set up relationship linkages ✅ 
    - claimed_offers ✅ 
-   - offer_tags
+   - offer_tags ✅ 
  - Stop and audit tests.
  - Set up `seeds.rb` with reasonable Dev env variance and expectations. 
  - Test actual scope of Suggestion feature. Rescope if necessary, move on if rabbit-holing. (Can do this close to last if I need to, just requires context switch)
