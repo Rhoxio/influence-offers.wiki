@@ -91,7 +91,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
 #### API Actions & React State
  - Set up buttons to send POST to API for Offer Claims ✅
  - React state management for POST and ~~GET data~~ ✅
- - ~~Set up AJAX Search results baseline ~~
+ - ~~Set up AJAX Search results baseline~~
    - ~~Start with term search~~
  - Tag filter ✅
 
