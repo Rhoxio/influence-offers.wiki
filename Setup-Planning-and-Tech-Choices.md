@@ -67,10 +67,19 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Create View Claimed Offers screen ✅
  - Create Discover Screen ✅
    - Scope UX for screen, might delineate with tabs or add call to action like "Discover!" button and "Search" button in close proximity. ➡️ 
- - Create Components needed for Offers, Tags, etc. 
+ - Create Components needed for Offers, Tags, etc.  ✅
    - Ran into a big issue but resolved it: [Pull Request Here](https://github.com/Rhoxio/influence-offers/pull/3) ✅
-   - Ended up using [react_on_rails](https://www.shakacode.com/react-on-rails/docs/guides/tutorial/) instead. 
- - Get basic display of Offers working.
+   - Ended up using [react_on_rails](https://www.shakacode.com/react-on-rails/docs/guides/tutorial/) instead.
+   - Set up Context and State  ✅
+   - Set up Offers controller with baseline data and structure expectations  ✅ 
+ - Get basic display of Offers working. ✅
+ - Set up Tag filtering for Offers  ✅
+ - Style Pages  ✅
+   - Mobile Styling  ✅
+   - Desktop Styling
+ - Set up Claimed Offers view
+ - Write Feature tests for Auth  ✅
+ - Write Feature tests for Front Page ✅
 
 ***
 
