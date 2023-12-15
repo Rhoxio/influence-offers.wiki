@@ -77,24 +77,26 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Style Pages  ✅
    - Mobile Styling  ✅
    - Desktop Styling
- - Set up Claimed Offers view
+ - Set up Claimed Offers view ✅
  - Write Feature tests for Auth  ✅
  - Write Feature tests for Front Page ✅
 
 ***
 
 #### API
- - Set up API controller with route for `POST /offer/1/claim`
- - Ensure that access control is gated appropriately.
- - Set up API-specific error handling responses
+ - Set up API controller with route for `POST /offer/1/claim` ✅
+ - Ensure that access control is gated appropriately. ✅
+ - Set up API-specific error handling responses ✅
 
 #### API Actions & React State
- - Set up buttons to send POST to API for Offer Claims
- - React state management for POST and GET data
- - Set up AJAX Search results baseline
-   - Start with term search
-   - Then Tag filter
+ - Set up buttons to send POST to API for Offer Claims ✅
+ - React state management for POST and ~~GET data~~ ✅
+ - ~~Set up AJAX Search results baseline ~~
+   - ~~Start with term search~~
+ - Tag filter ✅
+
 ***
+
 #### Build Suggestion System 
 
 My initial idea is to aggregate results and assign `weight` based on these factors:
