@@ -47,15 +47,15 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
    - Will add tests for upper and lower bounds expectations with `#assign_default_max_and_min` functionality really quick. Just want to make sure that those edges are covered in case the bounds move up or down eventually. ✅ 
  - Set up `seeds.rb` with reasonable Dev env variance and expectations. ✅ 
  - Test actual scope of Suggestion feature. Rescope if necessary, move on if rabbit-holing. (Can do this close to last if I need to, just requires context switch) ✅
-   - Set it up as a Service. Consider code design concerns, as it needs to work for static views and AJAX ➡️ 
-   - Test generalized results ➡️ 
+   - Set it up as a Service. Consider code design concerns, as it needs to work for static views and AJAX  ✅ 
+   - Test generalized results  ✅
  - Review Pull Request for `modeling` branch and merge ✅
 ***
 #### UI/UX and React 
  - Create Mobile Breakpoints (SCSS) ✅
  - Choose a Font ✅
  - Draft baseline design, consider UI/UX ✅
-   - Mobile-first (makes sense)
+   - Mobile-first (makes sense) ✅
  - Choose Colors w/ [Colormind](http://colormind.io/) ✅
  - Create Layout, Nav, Buttons ✅
    - Thinking I can just omit a CSS framework/lib. Much of it will be grids and flex elements. Lots of reuse due to React components, so atomicity isn't as much of a concern overall since the scope is relatively narrow. ✅
@@ -76,7 +76,7 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
  - Set up Tag filtering for Offers  ✅
  - Style Pages  ✅
    - Mobile Styling  ✅
-   - Desktop Styling
+   - Desktop Styling ✅
  - Set up Claimed Offers view ✅
  - Write Feature tests for Auth  ✅
  - Write Feature tests for Front Page ✅
@@ -91,13 +91,14 @@ I might set up a Trello board for this and get more granular, but I wanted to ge
 #### API Actions & React State
  - Set up buttons to send POST to API for Offer Claims ✅
  - React state management for POST and ~~GET data~~ ✅
- - ~~Set up AJAX Search results baseline~~
+ - ~~Set up AJAX Search results baseline~~ 
    - ~~Start with term search~~
  - Tag filter ✅
 
 ***
 
-#### Build Suggestion System 
+#### Build Suggestion System  ✅
+
 
 My initial idea is to aggregate results and assign `weight` based on these factors:
  - Matching Tags from previous Claimed Offers
@@ -116,8 +117,8 @@ My initial idea is to aggregate results and assign `weight` based on these facto
 
 In order for scaling weights to work, I will probably use a scale that uses integers ( no floats), meaning the min and max scaling factor will be `>= 0 .. 100` or so. This should provide enough granularity to give back actionable ordered results.
 
- - Need more scope to add more here - need to see how the queries play together with the data and plan from there. This is something that I know will have scope changes, so I'm not digging super deep into it at the moment.
- - **It seems to me like this needs to have some type of weighting system behind it. (YES IT DID)** Query for all results that match and scope them based on closeness to `target_age`, number of matching tags, and heavy weight on a gender match. Exact scoring isn't clear yet, but this does make the most sense overall. I would normally use Opensearch for something like this, but I want to keep the technology dependencies low. Scoring a set of results won't be slow, because the dataset is small. Should work out fine. **DETAILS ABOVE OUTLINE THOUGHTS**
+ - Need more scope to add more here - need to see how the queries play together with the data and plan from there. This is something that I know will have scope changes, so I'm not digging super deep into it at the moment.  ✅
+ - **It seems to me like this needs to have some type of weighting system behind it. (YES IT DID)** Query for all results that match and scope them based on closeness to `target_age`, number of matching tags, and heavy weight on a gender match. Exact scoring isn't clear yet, but this does make the most sense overall. I would normally use Opensearch for something like this, but I want to keep the technology dependencies low. Scoring a set of results won't be slow, because the dataset is small. Should work out fine. **DETAILS ABOVE OUTLINE THOUGHTS**  ✅
 
 
 ## Tech Choices
@@ -155,7 +156,7 @@ Adding in flexible age ranges would provide much better results overall.
 
 ### User Stories
 
- - As a player I need to be able to sign in / register with my unique user name and password. 
+ - As a player I need to be able to sign in / register with my unique user name and password.  ✅
    - Nav Header in Layout with Dynamic Buttons
    - Front page with call to action based on session status
      - Redirect to Offers screen if session
@@ -167,7 +168,7 @@ Adding in flexible age ranges would provide much better results overall.
       - Routes
       - Error handling 
 
- - Once authorized, Players are taken to the Offers page with a list of Offers descriptions that are targeted for them (based on their age and gender). 
+ - Once authorized, Players are taken to the Offers page with a list of Offers descriptions that are targeted for them (based on their age and gender).  ✅
    - Suggestion/Search screen
    - Suggestion architecture
      - Dependent on Login/Session
@@ -176,21 +177,21 @@ Adding in flexible age ranges would provide much better results overall.
    - Routes
    - Error Handling
 
- - As a Player I can chose to claim an offer. 
+ - As a Player I can chose to claim an offer.  ✅
    - API Route for `POST /offer/1/claim`
    - Button for action
    - React components for live updating
    - Dependent on Offer and Player through `claimed_offers`
    - Error Handling, correct HTTP responses on API calls. 
 
- - As a Player I should be able to view the list of the Offers I already claimed, or chose a new one. 
+ - As a Player I should be able to view the list of the Offers I already claimed, or chose a new one.  ✅
    - Screen to view Claimed Offers
    - Button/Link 'back' for navigation to Suggested/Offers
    - Other relevant info? (Not sure - need to build the page and see if other data becomes relevant)
 
 #### Additional Stories
 
- - As a Player, I should be able to search for offers based on a keyword AND tags
+ - As a Player, I should be able to search for offers based on tags  ✅
    - Suggestion/Search screen
    - Suggestion architecture
      - Dependent on Login/Session
@@ -200,7 +201,7 @@ Adding in flexible age ranges would provide much better results overall.
      - Components for Offer, OfferList, OfferSearch, TagList, etc.
      - CSRF Helper for POST requests
 
- - As a Player, I should receive suggestions based on previous Offers I have accepted
+ - As a Player, I should receive suggestions based on previous Offers I have accepted ✅
    - Suggestion/Search screen
    - Suggestion architecture
      - Dependent on Login/Session
@@ -210,15 +211,15 @@ Adding in flexible age ranges would provide much better results overall.
      - Components for Offer, OfferList, OfferSearch, TagList, etc.
      - CSRF Helper for POST requests
 
- - As an Admin, I should be able to CRUD Offers
+ - As an Admin, I should be able to CRUD Offers ✅
    - ActiveAdmin page for Offers
    - Offer architecture setup
 
- - As an Admin, I should be able CRUD Tags
+ - As an Admin, I should be able CRUD Tags ✅
    - ActiveAdmin page for Tags
    - Tag modeling set up
 
- - As an Admin, I should be able to add Tags to Offers
+ - As an Admin, I should be able to add Tags to Offers ✅
    - Multi-select or Checkboxes to assign Tags in ActiveAdmin
    - Tags architecture, modeling
    - Relationship to Offers through `offer.tags`
@@ -243,7 +244,7 @@ Offers will need their own `target_age`, as delineation between offers would mor
 
 If I had more time and domain knowledge about the target users, I might add in wild-cards or create more efficacious combinatory suggestions. Keeping scope contained is important, but it was a thought I had that might have been able to help diversify picks once they have used the site for a while or could be part of an email campaign or something of that nature. 
 
-## Data Modeling
+## Data Modeling  ✅
 
 #### Players
 ```ruby
