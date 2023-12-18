@@ -1,3 +1,5 @@
+### This doc was my initial thoughts and concerns. I used it more to keep track of progress than anything once I started building. 
+
 ## Approach
 KISS. Build the functionality asked for in the requirements doc and add reasonable feature sets to support what is there. Only being able to view a single offer at a time is just too simple and doesn't lend itself to the spirit of what the application appears to be trying to do. 
 
